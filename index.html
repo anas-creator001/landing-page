@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="fr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebook Nutrition Professionnelle</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-mesh {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .book-3d {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        
+        .book-cover {
+            transform: rotateY(-15deg) rotateX(2deg);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+        
+        .book-cover:hover {
+            transform: rotateY(-5deg) rotateX(5deg) scale(1.05);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-divider {
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
+            height: 1px;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="min-h-full bg-white"><!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 glass-effect">
+   <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex justify-center items-center">
+     <div class="flex items-center space-x-2">
+      <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+       <svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+       </svg>
+      </div><span class="text-white font-semibold text-lg">HealthyGuide</span>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <main class="min-h-full"><!-- Hero Section -->
+   <section class="gradient-mesh min-h-screen flex items-center relative overflow-hidden"><!-- Floating Elements -->
+    <div class="absolute top-20 left-10 floating-element opacity-20">
+     <div class="w-20 h-20 bg-white rounded-full"></div>
+    </div>
+    <div class="absolute bottom-20 right-10 floating-element opacity-10" style="animation-delay: -3s;">
+     <div class="w-32 h-32 bg-white rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 py-20">
+     <div class="grid lg:grid-cols-2 gap-16 items-center"><!-- Left Content -->
+      <div class="text-white space-y-8">
+       <div class="space-y-6">
+        <div class="inline-flex items-center px-4 py-2 bg-white bg-opacity-20 rounded-full text-sm font-medium"><span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span> Nouveau guide disponible
+        </div>
+        <h1 id="main-title" class="text-6xl lg:text-7xl font-bold leading-tight">Nutrition <span class="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-300"> Professionnelle </span></h1>
+        <p id="subtitle" class="text-2xl font-light text-blue-100">Le guide complet pour une transformation durable</p>
+       </div>
+       <p id="hero-description" class="text-lg text-blue-50 leading-relaxed max-w-xl">Découvrez les méthodes scientifiquement prouvées pour optimiser votre santé. Un programme complet développé par des experts en nutrition pour des résultats durables et mesurables.</p>
+       <div class="flex flex-col sm:flex-row gap-4"><button id="cta-button" class="btn-primary text-white px-10 py-4 rounded-xl text-lg font-semibold"> Télécharger le Guide Gratuit </button> <button class="glass-effect text-white px-8 py-4 rounded-xl font-medium hover:bg-white hover:bg-opacity-20 transition-all"> Voir un aperçu </button>
+       </div><!-- Stats -->
+       <div class="flex gap-8 pt-8">
+        <div class="text-center">
+         <div class="text-3xl font-bold stats-counter">
+          50K+
+         </div>
+         <div class="text-blue-200 text-sm">
+          Téléchargements
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl font-bold stats-counter">
+          4.9
+         </div>
+         <div class="text-blue-200 text-sm">
+          Note moyenne
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl font-bold stats-counter">
+          200+
+         </div>
+         <div class="text-blue-200 text-sm">
+          Recettes
+         </div>
+        </div>
+       </div>
+      </div><!-- Right Content - 3D Book -->
+      <div class="flex justify-center lg:justify-end">
+       <div class="book-3d">
+        <div class="book-cover w-80 h-96 bg-white rounded-2xl p-8 relative"><!-- Book Cover Design -->
+         <div class="h-full flex flex-col justify-between">
+          <div>
+           <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path>
+            </svg>
+           </div>
+           <h3 class="text-3xl font-bold text-gray-800 mb-3 leading-tight">Guide Nutrition <span class="text-gradient block">Professionnelle</span></h3>
+           <div class="space-y-2 text-gray-600">
+            <div class="flex items-center text-sm">
+             <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+             </svg> 200+ Recettes
+            </div>
+            <div class="flex items-center text-sm">
+             <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+             </svg> Plans personnalisés
+            </div>
+            <div class="flex items-center text-sm">
+             <svg class="w-4 h-4 mr-2 text-green-500" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+             </svg> Suivi scientifique
+            </div>
+           </div>
+          </div>
+          <div class="border-t pt-4">
+           <div class="flex justify-between items-center">
+            <div>
+             <p id="author-name" class="font-semibold text-gray-800">Dr. Marie Dubois</p>
+             <p id="author-title" class="text-sm text-gray-600">Nutritionniste certifiée</p>
+            </div>
+            <div class="text-right">
+             <div class="text-2xl font-bold text-green-600">
+              GRATUIT
+             </div>
+             <div class="text-xs text-gray-500 line-through">
+              49€
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Content Preview Section -->
+   <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-20">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">Contenu du <span class="text-gradient">Guide</span></h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">Plus de 300 pages de contenu premium pour transformer votre alimentation</p>
+      <div class="section-divider w-24 mx-auto mt-8"></div>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+      <div class="space-y-8">
+       <div class="space-y-6">
+        <h3 class="text-3xl font-bold text-gray-900">Table des Matières Complète</h3>
+        <div class="space-y-4">
+         <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+          <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+           1
+          </div>
+          <div>
+           <h4 class="font-semibold text-gray-900">Fondamentaux de la Nutrition</h4>
+           <p class="text-gray-600 text-sm">Macronutriments, micronutriments, besoins énergétiques</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+          <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+           2
+          </div>
+          <div>
+           <h4 class="font-semibold text-gray-900">Plans Alimentaires Personnalisés</h4>
+           <p class="text-gray-600 text-sm">12 semaines de menus adaptés à vos objectifs</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+          <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+           3
+          </div>
+          <div>
+           <h4 class="font-semibold text-gray-900">200+ Recettes Équilibrées</h4>
+           <p class="text-gray-600 text-sm">Petit-déjeuner, déjeuner, dîner et collations</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+          <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-sm">
+           4
+          </div>
+          <div>
+           <h4 class="font-semibold text-gray-900">Outils de Suivi</h4>
+           <p class="text-gray-600 text-sm">Tableaux, calculateurs et planificateurs</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="relative">
+       <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-8 rounded-2xl text-white">
+        <h4 class="text-2xl font-bold mb-6">Bonus Exclusifs Inclus</h4>
+        <div class="space-y-4">
+         <div class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-green-300" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg><span>Guide de courses intelligent (valeur 29€)</span>
+         </div>
+         <div class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-green-300" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg><span>Calculateur de besoins nutritionnels (valeur 19€)</span>
+         </div>
+         <div class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-green-300" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg><span>Journal alimentaire digital (valeur 15€)</span>
+         </div>
+         <div class="flex items-center gap-3">
+          <svg class="w-6 h-6 text-green-300" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg><span>Accès communauté privée (valeur 97€)</span>
+         </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-white border-opacity-20">
+         <div class="text-center">
+          <div class="text-sm opacity-75">
+           Valeur totale :
+          </div>
+          <div class="text-3xl font-bold">
+           160€
+          </div>
+          <div class="text-green-300 font-semibold">
+           Gratuit aujourd'hui !
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Features Section -->
+   <section class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-20">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">Pourquoi choisir ce <span class="text-gradient">guide ?</span></h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto">Une approche scientifique et pratique pour transformer votre relation à l'alimentation</p>
+      <div class="section-divider w-24 mx-auto mt-8"></div>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="feature-card bg-white p-8 rounded-2xl">
+       <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Méthodes Scientifiques</h3>
+       <p class="text-gray-600 leading-relaxed">Basé sur les dernières recherches en nutrition et validé par des professionnels de santé.</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-2xl">
+       <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Accompagnement Expert</h3>
+       <p class="text-gray-600 leading-relaxed">Conseils personnalisés et suivi par des nutritionnistes diplômés d'État.</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-2xl">
+       <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path> <path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 1a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Plans Personnalisés</h3>
+       <p class="text-gray-600 leading-relaxed">Menus adaptés à vos objectifs, contraintes et préférences alimentaires.</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-2xl">
+       <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-600 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Résultats Mesurables</h3>
+       <p class="text-gray-600 leading-relaxed">Outils de suivi et métriques pour mesurer vos progrès semaine après semaine.</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-2xl">
+       <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Recettes Gourmandes</h3>
+       <p class="text-gray-600 leading-relaxed">Plus de 200 recettes savoureuses qui allient plaisir et équilibre nutritionnel.</p>
+      </div>
+      <div class="feature-card bg-white p-8 rounded-2xl">
+       <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"></path> <path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Support Communauté</h3>
+       <p class="text-gray-600 leading-relaxed">Accès à une communauté privée de 10 000+ membres pour partager et s'entraider.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Guarantee Section -->
+   <section class="py-24 bg-gradient-to-r from-green-50 to-blue-50">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">Notre <span class="text-gradient">Garantie</span></h2>
+      <p class="text-xl text-gray-600">Votre satisfaction est notre priorité absolue</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center">
+       <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-green-600" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Satisfaction 100%</h3>
+       <p class="text-gray-600">Si vous n'êtes pas entièrement satisfait, nous vous remboursons intégralement sous 30 jours.</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center">
+       <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-blue-600" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Téléchargement Immédiat</h3>
+       <p class="text-gray-600">Accès instantané à votre guide dès validation. Pas d'attente, commencez immédiatement.</p>
+      </div>
+      <div class="bg-white p-8 rounded-2xl shadow-lg text-center">
+       <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-purple-600" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-.257-.257A6 6 0 1118 8zM10 2a1 1 0 011 1v1a4 4 0 104 4h1a1 1 0 110 2h-1a4 4 0 01-4 4v1a1 1 0 11-2 0v-1a4 4 0 01-4-4H4a1 1 0 110-2h1a4 4 0 014-4V3a1 1 0 011-1z" clip-rule="evenodd"></path>
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Support Expert</h3>
+       <p class="text-gray-600">Équipe de nutritionnistes disponible pour répondre à toutes vos questions.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials Section -->
+   <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+     <div class="text-center mb-20">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">Ils ont transformé leur <span class="text-gradient">vie</span></h2>
+      <p class="text-xl text-gray-600">Plus de 50 000 personnes nous font confiance</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="testimonial-card p-8 rounded-2xl">
+       <div class="flex items-center mb-6">
+        <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+         S
+        </div>
+        <div class="ml-4">
+         <h4 class="font-bold text-gray-900">Sophie Martin</h4>
+         <div class="flex text-yellow-400 text-sm">
+          ★★★★★
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-700 italic leading-relaxed">"Incroyable ! J'ai perdu 12kg en 4 mois sans frustration. Les recettes sont délicieuses et les conseils très pratiques."</p>
+       <div class="mt-4 text-sm text-gray-500">
+        Résultat : -12kg en 4 mois
+       </div>
+      </div>
+      <div class="testimonial-card p-8 rounded-2xl">
+       <div class="flex items-center mb-6">
+        <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+         P
+        </div>
+        <div class="ml-4">
+         <h4 class="font-bold text-gray-900">Pierre Durand</h4>
+         <div class="flex text-yellow-400 text-sm">
+          ★★★★★
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-700 italic leading-relaxed">"Enfin une approche scientifique qui fonctionne ! Mon énergie a décuplé et ma santé s'est considérablement améliorée."</p>
+       <div class="mt-4 text-sm text-gray-500">
+        Résultat : +200% d'énergie
+       </div>
+      </div>
+      <div class="testimonial-card p-8 rounded-2xl">
+       <div class="flex items-center mb-6">
+        <div class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+         M
+        </div>
+        <div class="ml-4">
+         <h4 class="font-bold text-gray-900">Marie Leroy</h4>
+         <div class="flex text-yellow-400 text-sm">
+          ★★★★★
+         </div>
+        </div>
+       </div>
+       <p class="text-gray-700 italic leading-relaxed">"Les plans personnalisés ont changé ma vie. Fini les régimes yo-yo, j'ai enfin trouvé mon équilibre alimentaire."</p>
+       <div class="mt-4 text-sm text-gray-500">
+        Résultat : Équilibre durable
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FAQ Section -->
+   <section class="py-24 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+     <div class="text-center mb-20">
+      <h2 class="text-5xl font-bold text-gray-900 mb-6">Questions <span class="text-gradient">Fréquentes</span></h2>
+      <p class="text-xl text-gray-600">Tout ce que vous devez savoir sur notre guide</p>
+     </div>
+     <div class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+       <div class="p-8">
+        <h3 class="text-xl font-bold text-gray-900 mb-4">Le guide est-il vraiment gratuit ?</h3>
+        <p class="text-gray-600 leading-relaxed">Oui, absolument ! Notre guide de 300+ pages est entièrement gratuit, incluant tous les bonus d'une valeur de 160€. Nous croyons que l'accès à une nutrition de qualité ne devrait pas être un privilège.</p>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+       <div class="p-8">
+        <h3 class="text-xl font-bold text-gray-900 mb-4">Convient-il aux débutants ?</h3>
+        <p class="text-gray-600 leading-relaxed">Parfaitement ! Le guide est conçu pour tous les niveaux. Nous commençons par les bases de la nutrition et progressons graduellement vers des concepts plus avancés. Chaque section inclut des explications claires et des exemples pratiques.</p>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+       <div class="p-8">
+        <h3 class="text-xl font-bold text-gray-900 mb-4">Les recettes sont-elles adaptées aux régimes spéciaux ?</h3>
+        <p class="text-gray-600 leading-relaxed">Oui ! Nous proposons des variantes pour les régimes végétariens, végétaliens, sans gluten, cétogène et méditerranéen. Chaque recette indique clairement les adaptations possibles et les substitutions recommandées.</p>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+       <div class="p-8">
+        <h3 class="text-xl font-bold text-gray-900 mb-4">Combien de temps faut-il pour voir des résultats ?</h3>
+        <p class="text-gray-600 leading-relaxed">La plupart de nos utilisateurs constatent une amélioration de leur énergie dès la première semaine. Pour des changements physiques visibles, comptez 3-4 semaines en suivant nos recommandations. Les résultats varient selon chaque personne et son engagement.</p>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+       <div class="p-8">
+        <h3 class="text-xl font-bold text-gray-900 mb-4">Y a-t-il un support disponible ?</h3>
+        <p class="text-gray-600 leading-relaxed">Absolument ! Vous avez accès à notre communauté privée de 10 000+ membres et à notre équipe de nutritionnistes certifiés. Nous répondons à toutes les questions dans les 24h maximum.</p>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+       <div class="p-8">
+        <h3 class="text-xl font-bold text-gray-900 mb-4">Le guide est-il basé sur la science ?</h3>
+        <p class="text-gray-600 leading-relaxed">Oui, toutes nos recommandations sont basées sur les dernières recherches scientifiques en nutrition. Chaque conseil est référencé et validé par notre équipe de professionnels de santé diplômés d'État.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Final CTA Section -->
+   <section class="py-24 gradient-mesh relative overflow-hidden">
+    <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+    <div class="relative max-w-4xl mx-auto px-6 text-center text-white">
+     <h2 class="text-5xl lg:text-6xl font-bold mb-8">Prêt à transformer <span class="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-300"> votre vie ? </span></h2>
+     <p class="text-xl mb-12 text-blue-100 max-w-2xl mx-auto">Rejoignez les 50 000+ personnes qui ont déjà transformé leur santé grâce à notre méthode scientifique</p>
+     <div class="space-y-6"><button class="btn-primary text-white px-12 py-5 rounded-xl text-xl font-bold"> Télécharger Maintenant - 100% Gratuit </button>
+      <div class="flex justify-center items-center gap-8 text-blue-100">
+       <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg><span>Téléchargement immédiat</span>
+       </div>
+       <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg><span>Aucun engagement</span>
+       </div>
+       <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+        </svg><span>Garantie satisfaction</span>
+       </div>
+      </div>
+     </div>
+     <div class="mt-16 text-center">
+      <p class="text-blue-200 text-sm">Plus de 50 000 téléchargements • Note moyenne 4.9/5 • Recommandé par les professionnels</p>
+     </div>
+    </div>
+   </section>
+  </main>
+  <script>
+        const defaultConfig = {
+            main_title: "Nutrition Professionnelle",
+            subtitle: "Le guide complet pour une transformation durable",
+            hero_description: "Découvrez les méthodes scientifiquement prouvées pour optimiser votre santé. Un programme complet développé par des experts en nutrition pour des résultats durables et mesurables.",
+            cta_button: "Télécharger le Guide Gratuit",
+            author_name: "Dr. Marie Dubois",
+            author_title: "Nutritionniste certifiée",
+            background_color: "#667eea",
+            surface_color: "#ffffff",
+            text_color: "#111827",
+            primary_action_color: "#667eea",
+            secondary_action_color: "#10b981"
+        };
+
+        async function onConfigChange(config) {
+            // Update text content
+            const mainTitle = document.getElementById('main-title');
+            if (mainTitle) {
+                mainTitle.innerHTML = `${config.main_title || defaultConfig.main_title}<span class="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-300">Professionnelle</span>`;
+            }
+            
+            const subtitle = document.getElementById('subtitle');
+            if (subtitle) {
+                subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+            }
+            
+            const heroDescription = document.getElementById('hero-description');
+            if (heroDescription) {
+                heroDescription.textContent = config.hero_description || defaultConfig.hero_description;
+            }
+            
+            const ctaButton = document.getElementById('cta-button');
+            if (ctaButton) {
+                ctaButton.textContent = config.cta_button || defaultConfig.cta_button;
+            }
+            
+            const authorName = document.getElementById('author-name');
+            if (authorName) {
+                authorName.textContent = config.author_name || defaultConfig.author_name;
+            }
+            
+            const authorTitle = document.getElementById('author-title');
+            if (authorTitle) {
+                authorTitle.textContent = config.author_title || defaultConfig.author_title;
+            }
+
+            // Update colors
+            const primaryButtons = document.querySelectorAll('.btn-primary');
+            primaryButtons.forEach(button => {
+                button.style.background = `linear-gradient(135deg, ${config.primary_action_color || defaultConfig.primary_action_color} 0%, #764ba2 100%)`;
+            });
+
+            const textElements = document.querySelectorAll('h2, h3, h4, .text-gray-900');
+            textElements.forEach(element => {
+                element.style.color = config.text_color || defaultConfig.text_color;
+            });
+
+            const surfaceElements = document.querySelectorAll('.bg-white, .testimonial-card, .feature-card');
+            surfaceElements.forEach(element => {
+                element.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.surface_color || defaultConfig.surface_color,
+                        set: (value) => {
+                            config.surface_color = value;
+                            window.elementSdk.setConfig({ surface_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                        set: (value) => {
+                            config.primary_action_color = value;
+                            window.elementSdk.setConfig({ primary_action_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                        set: (value) => {
+                            config.secondary_action_color = value;
+                            window.elementSdk.setConfig({ secondary_action_color: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["subtitle", config.subtitle || defaultConfig.subtitle],
+                ["hero_description", config.hero_description || defaultConfig.hero_description],
+                ["cta_button", config.cta_button || defaultConfig.cta_button],
+                ["author_name", config.author_name || defaultConfig.author_name],
+                ["author_title", config.author_title || defaultConfig.author_title]
+            ]);
+        }
+
+        // Add click handlers for CTA buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctaButtons = document.querySelectorAll('.btn-primary, button:contains("Télécharger")');
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Create success notification
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-6 right-6 bg-green-500 text-white px-8 py-4 rounded-xl shadow-2xl z-50 transform translate-x-full transition-transform duration-300';
+                    notification.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <div>
+                                <div class="font-semibold">Téléchargement en cours...</div>
+                                <div class="text-sm opacity-90">Votre guide arrive dans quelques secondes</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(notification);
+                    
+                    // Animate in
+                    setTimeout(() => {
+                        notification.style.transform = 'translateX(0)';
+                    }, 100);
+                    
+                    // Animate out and remove
+                    setTimeout(() => {
+                        notification.style.transform = 'translateX(full)';
+                        setTimeout(() => {
+                            notification.remove();
+                        }, 300);
+                    }, 4000);
+                });
+            });
+        });
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9959c72c121dae2d',t:'MTc2MTY0NzYzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
